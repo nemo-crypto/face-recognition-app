@@ -18,6 +18,10 @@ TypeScript + Go face verification workflow demo with camera capture, photo uploa
 - [架构与模型接入边界](docs/architecture.md)
 <!-- END project-discovery -->
 
+## 第一次动手
+
+第一次可以只验证服务和页面连通。完成前端构建后启动 Go 服务，打开 `http://127.0.0.1:8080`。使用有授权的测试图片走一次录入和核验。页面打不开先看 Go 的监听日志，页面能打开但操作失败再看 `/api` 请求和响应。[API 文档](docs/api.md)
+
 ## 快速启动
 
 环境：Node.js 22+（推荐 24）、Go 1.22+；后端进程锁支持 macOS/Linux/FreeBSD，Windows 可使用 WSL。
