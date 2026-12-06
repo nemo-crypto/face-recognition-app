@@ -25,6 +25,12 @@ TypeScript + Go face verification workflow demo with camera capture, photo uploa
 
 [API 文档](docs/api.md)
 
+### 从页面动作定位 API
+
+用获授权的测试图片走一遍本地录入和核验。在浏览器 Network 中记录两个请求的路径、方法与状态，并对照接口说明。
+
+能指出是哪次调用创建参考记录、哪次调用提交核验，以及页面怎样展示核验状态。 [查看相关代码或说明](docs/api.md)
+
 ## 快速启动
 
 环境：Node.js 22+（推荐 24）、Go 1.22+；后端进程锁支持 macOS/Linux/FreeBSD，Windows 可使用 WSL。
