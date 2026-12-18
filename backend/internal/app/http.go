@@ -22,6 +22,7 @@ type Server struct {
 	Token    string
 	WebDir   string
 	slots    chan struct{}
+	room     room
 }
 
 func NewServer(store *Store, provider Provider, token, webDir string) *Server {
@@ -63,6 +64,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		jsonResponse(w, 200, map[string]any{"status": "ok", "mode": s.Provider.Mode(), "auth_required": s.Token != ""})
 	})
+	mux.HandleFunc("GET /api/room", s.authorized(s.room.list))
+	mux.HandleFunc("POST /api/room", s.authorized(s.room.send))
 	mux.HandleFunc("GET /api/subjects", s.authorized(func(w http.ResponseWriter, r *http.Request) { jsonResponse(w, 200, s.Store.Subjects()) }))
 	mux.HandleFunc("POST /api/subjects", s.authorized(s.enroll))
 	mux.HandleFunc("DELETE /api/subjects/{id}", s.authorized(s.remove))

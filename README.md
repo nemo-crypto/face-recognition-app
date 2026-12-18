@@ -1,10 +1,27 @@
 # Face Studio · 人脸核验全栈 Demo
 
-新的主线由 **TypeScript 响应式 Web + Go HTTP 后端** 组成，支持人员登记、摄像头/选图采集、单次核验、记录筛选和关联数据删除。默认完全在本地运行，不依赖旧业务服务器或 H5+ 容器。
+**React Native 双端 App、TypeScript 响应式 Web 与 Go HTTP 后端** 共用核验协议，支持人员登记、摄像头/选图采集、单次核验、记录筛选和关联数据删除。默认完全在本地运行，不依赖旧业务服务器或 H5+ 容器。
 
 **默认模式只演示流程，不执行人脸识别或活体检测，不生成相似度。** 可接入符合协议的真实模型服务，但仓库不包含人脸模型权重、推理引擎或准确率验证。只有服务返回完整且有效的单人脸、活体和比对结果时，模型模式才可能显示通过。
 
 旧 `Demo/` 保留为历史参考，不是新入口，Go 服务不会对外提供它或旧 APK。
+
+## React Native 移动端
+
+| 登记与授权 | 核验记录 | 离线签名 |
+|---|---|---|
+| ![登记](mobile/screens/enroll.png) | ![记录](mobile/screens/records.png) | ![钱包](mobile/screens/wallet.png) |
+| 消息重试 | 语音房原型 | WebView 通信 |
+| ![消息](mobile/screens/messages.png) | ![语音](mobile/screens/room.png) | ![网页](mobile/screens/webview.png) |
+
+进入 [mobile 的运行和验收指南](mobile/README.md)。安装后直接用示例图完成登记、核验和删除。可连接本机 Go 服务，或切换到钱包、消息、语音、网页和诊断页逐项演练异常恢复。
+
+```sh
+cd mobile
+npm ci
+npm run ios      # macOS + Xcode
+# 或 npm run android
+```
 
 <!-- BEGIN project-discovery -->
 ## 项目定位与实践入口

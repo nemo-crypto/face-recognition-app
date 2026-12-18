@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Face Studio",
+    "slug": "face-studio-mobile",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "com.nemocrypto.facestudio",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.nemocrypto.facestudio",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "仅在主动测试麦克风时短暂录音，测试结束后删除。",
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "拍摄用于本次登记或核验的照片。",
+          "photosPermission": "选择用于本次登记或核验的照片。",
+          "microphonePermission": "仅在主动测试麦克风时短暂录音，测试结束后删除。"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "在本机确认本次演示签名。"
+        }
+      ],
+      "./withLocalAPI.js"
+    ]
+  }
+}
